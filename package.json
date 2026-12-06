@@ -1,0 +1,19 @@
+{
+  "name": "super-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Super AI — Wisdom-Driven AI Chatbot Platform (MVP v1.0)",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck && node server/node_modules/typescript/bin/tsc -p api/tsconfig.json",
+    "test": "npm run test:server && npm run test:client",
+    "test:server": "npm --prefix server test",
+    "test:client": "npm --prefix client test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
