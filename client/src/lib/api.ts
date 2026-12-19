@@ -64,6 +64,22 @@ export async function getConversationDetail(
   );
 }
 
+export async function renameConversation(
+  token: string,
+  conversationId: string,
+  title: string
+): Promise<Conversation> {
+  const data = await apiFetch<{ conversation: Conversation }>(
+    `/api/conversations/${conversationId}`,
+    token,
+    {
+      method: 'PATCH',
+      body: JSON.stringify({ title }),
+    }
+  );
+  return data.conversation;
+}
+
 export async function deleteConversation(token: string, conversationId: string): Promise<void> {
   await apiFetch<{ deleted: boolean }>(`/api/conversations/${conversationId}`, token, {
     method: 'DELETE',

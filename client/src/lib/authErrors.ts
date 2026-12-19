@@ -8,6 +8,7 @@ const FIREBASE_ERROR_MESSAGES: Record<string, string> = {
   'auth/weak-password': 'Password must be at least 6 characters long.',
   'auth/too-many-requests': 'Too many attempts. Please wait a moment and try again.',
   'auth/network-request-failed': 'Network error. Check your connection and try again.',
+  'auth/missing-email': 'Please enter your email address.',
 };
 
 export function formatAuthError(error: unknown): string {

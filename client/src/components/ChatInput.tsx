@@ -24,7 +24,7 @@ export function ChatInput({
     const el = textareaRef.current;
     if (!el) return;
     el.style.height = 'auto';
-    el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
+    el.style.height = `${Math.min(el.scrollHeight, 180)}px`;
   }, [value]);
 
   const canSend = value.trim().length > 0 && !isStreaming && !disabled;
@@ -50,10 +50,10 @@ export function ChatInput({
   }
 
   return (
-    <div className="shrink-0 border-t border-zinc-800/60 bg-zinc-950/90 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:px-6 sm:pt-3.5 sm:pb-4">
+    <div className="shrink-0 bg-[#212121] px-3 pt-1 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-4">
       <form
         onSubmit={handleSubmit}
-        className="mx-auto flex w-full max-w-3xl items-end gap-2 rounded-2xl border border-zinc-800 bg-zinc-900/75 p-2 shadow-lg shadow-black/30 transition-colors focus-within:border-zinc-700"
+        className="mx-auto flex w-full max-w-3xl items-end gap-2 rounded-[26px] border border-white/10 bg-[#2f2f2f] py-2 pr-2 pl-4 shadow-lg shadow-black/25 transition-colors focus-within:border-white/20"
       >
         <textarea
           ref={textareaRef}
@@ -62,9 +62,9 @@ export function ChatInput({
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={handleKeyDown}
           disabled={disabled}
-          placeholder="Ask anything worth thinking through…"
+          placeholder="Message Super AI"
           aria-label="Message Super AI"
-          className="max-h-40 min-h-[42px] flex-1 resize-none bg-transparent px-2.5 py-2.5 text-base leading-relaxed text-zinc-100 placeholder-zinc-500 focus:outline-none disabled:opacity-60 sm:text-sm"
+          className="max-h-44 min-h-[40px] flex-1 resize-none bg-transparent py-2 text-base leading-relaxed text-[#ececec] placeholder-neutral-400 focus:outline-none disabled:opacity-60 sm:text-[15px]"
         />
 
         {isStreaming ? (
@@ -72,7 +72,7 @@ export function ChatInput({
             type="submit"
             aria-label="Stop generating"
             title="Stop generating"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-800 text-zinc-200 transition-colors hover:bg-zinc-700 active:scale-95"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0d0d0d] transition-opacity hover:opacity-90 active:scale-95"
           >
             <Square className="h-3.5 w-3.5 fill-current" />
           </button>
@@ -82,16 +82,15 @@ export function ChatInput({
             disabled={!canSend}
             aria-label="Send message"
             title="Send message"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-500 text-white shadow-md shadow-indigo-500/20 transition-all hover:bg-indigo-400 active:scale-95 disabled:cursor-not-allowed disabled:bg-zinc-800 disabled:text-zinc-500 disabled:shadow-none"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0d0d0d] transition-all hover:bg-neutral-200 active:scale-95 disabled:cursor-not-allowed disabled:bg-white/15 disabled:text-neutral-500"
           >
-            <ArrowUp className="h-4 w-4" />
+            <ArrowUp className="h-4.5 w-4.5 stroke-[2.25]" />
           </button>
         )}
       </form>
 
-      <p className="mx-auto mt-2 hidden max-w-3xl text-center text-[11px] text-zinc-500 sm:block">
-        Super AI helps you think clearly—verify critical facts independently. Enter to send ·
-        Shift + Enter for new line.
+      <p className="mx-auto mt-2 hidden max-w-3xl text-center text-[11px] text-neutral-500 sm:block">
+        Super AI can make mistakes. Think critically and verify key facts.
       </p>
     </div>
   );

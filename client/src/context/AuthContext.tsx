@@ -1,6 +1,7 @@
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
   updateProfile,
@@ -16,6 +17,7 @@ interface AuthContextValue {
   isConfigured: boolean;
   signIn: (email: string, password: string) => Promise<void>;
   register: (email: string, password: string, name?: string) => Promise<void>;
+  resetPassword: (email: string) => Promise<void>;
   logout: () => Promise<void>;
   getIdToken: () => Promise<string>;
 }
@@ -69,6 +71,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await signOut(auth);
   }, []);
 
+  const resetPassword = useCallback(async (email: string) => {
+    try {
+      const auth = getFirebaseClientAuth();
+      await sendPasswordResetEmail(auth, email.trim());
+    } catch (error) {
+      throw new Error(formatAuthError(error));
+    }
+  }, []);
+
   const getIdToken = useCallback(async () => {
     const auth = getFirebaseClientAuth();
     if (!auth.currentUser) {
@@ -85,6 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isConfigured: isFirebaseClientConfigured,
         signIn,
         register,
+        resetPassword,
         logout,
         getIdToken,
       }}
